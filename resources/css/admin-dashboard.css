@@ -1,0 +1,249 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+.row-1{
+    background-color: aqua;
+    display: flex;
+    border-radius: 15px;
+    background-color: #DAECEE;
+    justify-content: space-between;
+}
+.custom-end{
+    display: flex;
+    align-items: center;
+}
+input{
+    border: none;
+    border-radius: 25px;
+    box-shadow: 1px 1px 8px rgb(0,0,0,0.25);
+    height: 37px;
+    width: 372px;
+    padding: 20px;
+    margin-right: 48px;
+}
+input ::placeholder{
+    font-size: 16px;
+    font-weight: 400;
+    color:#7E7E7E;
+}
+.profile-upper .bell img{
+    margin: 20px 26px 0px 0px;
+}
+.profile-upper .profile img{
+    margin: 14px 15px 14px 0px;
+}
+.profile-details h5{
+    margin: 18px 144px 3px 0px;
+    font-weight: 400;
+    font-size: 18px;
+}
+.profile-details p{
+    margin: 0px 88px 11px 0px;
+    font-size: 12px;
+    font-weight: 300;
+    color: #646464;
+}
+.profile-upper{
+    display: flex;
+}
+.brand-name a{
+    font-weight: 700;
+    font-size: 24px;
+    color: #00adb5;
+    text-decoration: none;
+    text-shadow: 2px 1px 2px rgb(0,0,0,0.25);
+}
+.brand-name{
+    margin: 15px 0px 15px 20px;
+}
+.brand-name img{
+    background-color: white;
+    border-radius: 7px;
+}
+.row{
+    margin: 20px;
+}
+.custom-row{
+    margin: 0px 20px 20px 20px;
+}
+.row-2{
+    background-color: #DAECEE;
+    display: flex;
+    border-radius: 15px;
+    justify-content: space-between;
+}
+.column-1{
+    margin-right: 20px;
+
+}
+.column-2{
+    background-color: #00ADB540;
+    width: 500px;
+    border-radius: 15px;
+}
+.intro-text{
+    background-color: #00ADB540;
+    display: flex;
+    width: 945px;
+    border-radius: 15px;
+    margin: 41px 0px 20px 20px;
+    height: 170px;
+}
+.content{
+    display: flex;
+}
+.image-container img{
+    margin-left: 200px;
+    margin-top: -80px;
+}
+.text-inside{
+    padding: 20px 0px 0px 20px;
+}
+.text-inside p{
+    margin-bottom: 5px;
+}
+.sub-head h3{
+    font-size: 28px;
+    font-weight: 500;
+    color: #222831;
+    margin: 20px 0px 0px 20px;
+}
+.donut-stats{
+    background-color: white;
+    border: none;
+    width: 300px;
+    height: auto;
+    box-shadow: 1px 1px 10px rgb(0,0,0,0.25);
+    border-radius: 15px;
+    margin-right: 20px;
+}
+.overview-cards-container{
+    margin: 20px 0px 20px 20px;
+    display: flex;
+    flex-direction: row;
+}
+.overview-cards{
+    display: flex;
+    flex-direction: row;
+}
+.cards{
+    background-color: white;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 1px 1px 10px rgb(0,0,0,0.25);
+    margin-right: 20px;
+    width: 195px;
+    padding: 20px;
+}
+.cards .text{
+    font-size: 18px;
+    font-weight: 400;
+    color: #222831;
+}
+.cards .number{
+    font-size: 65px;
+}
+.table-card {
+    display: flex;
+    justify-content:start ;
+    background: #00adb532; 
+    padding: 15px;
+    border-radius: 15px;
+    width:  96%;
+    margin: 20px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+th {
+    text-align: left;
+    padding: 10px;
+    font-weight: 600;
+    color: #222831;
+    font-size: 18px;
+}
+
+/* ROWS */
+td {
+    font-weight: 300;
+    padding: 10px;
+    color: #4b5563;
+}
+.client-head{
+    margin: 21px 20px 6px 20px;
+    color: #393E46;
+    font-size: 28px;
+}
+
+.client-container{
+    margin: 20px 20px;
+    background-color: #ffffff80;
+    box-shadow: 1px 1px 8px #00000057;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+.chats{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    margin: 0 34px;
+    height: 330px;
+}
+
+.chats img{
+    width: 40px;
+    height: 40px;
+}
+
+.chats > div{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.deep{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 33px;
+    align-items: start;
+}
+
+.deep > div{
+    display: flex;
+    justify-content: space-between;
+}
+
+.deep > div > button{
+    margin: 0 0 0 55px;
+}
+
+.chats button{
+    color: #F2F3F4;
+    padding: 5px 10px;
+    background-color: #00ADB5;
+    border: 0;
+    outline: 0;
+    font-size: 18px;
+    border-radius: 5px;
+    width: 100px;
+}
+
+.chat-info{
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    margin: 0 19px;
+    color: #393E46;
+}
+
+.want{
+    color: #7E7E7E;
+    font-size: 15px;
+}

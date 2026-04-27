@@ -1,0 +1,60 @@
+.custom-head{
+
+    display: flex;
+    align-items: center;
+    background-color: #d8f0f0;
+    width: 1450px;
+    height: 50px;
+    margin: 30px 40px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    justify-content: space-between;
+}
+
+.custom-search{
+    border: 0;
+    outline: 0;
+    height: 37px;
+    padding: 0 15px;
+    border-radius: 25px;
+}
+
+/* .search-button{
+    border: 0;
+    background-color: #00ADB4;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 10px;
+} */
+
+.notif-img{
+    width: 20px;
+    height: 20px;
+}
+
+.head-profile{
+    display: flex;
+    margin: 0 20px;
+}
+
+.custom-status{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-profile-img{
+    width: 50px;
+    height: 50px;
+}
+
+.custom-name{
+    margin: 0;
+    line-height: 0.5;
+    margin: 0 10px;
+}
+
+.custom-email{
+    font-size: 12px;
+    opacity: 0.5;
+}

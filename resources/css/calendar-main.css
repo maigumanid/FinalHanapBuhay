@@ -1,0 +1,214 @@
+body{
+    overflow-y: hidden;
+}
+
+.calendar-main-container{
+    margin: 40px 40px;
+    background-color: #d8f0f0;
+    width: 1450px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    overflow-y: auto;
+}
+
+.calendar-heading{
+    color:#393E46 ;
+    line-height: 0.5;
+    margin: 0 25px;
+}
+
+.calendar-heading p{
+    font-size: 15px;
+    opacity: 0.5;
+}
+
+       /* TOP BAR */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 25px 15px 25px;
+        }
+        .month-title {
+            margin-left: auto;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        .btn {
+            background: #2bbcb4;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+        .btn:hover { background: #219e97; }
+ 
+        /* LAYOUT */
+        .layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-left: 25px;
+        }
+ 
+        /* BIG CALENDAR */
+        .calendar {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #6b7a8d;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0eaee;
+        }
+        .day-cell {
+            min-height: 100px;
+            padding: 8px;
+            border-right: 1px solid #e0eaee;
+            border-bottom: 1px solid #e0eaee;
+        }
+        .day-cell:nth-child(7n) { border-right: none; }
+        .day-num {
+            display: block;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #6b7a8d;
+            margin-bottom: 6px;
+        }
+        .task {
+            background: #e8dede;
+            border-radius: 10px;
+            padding: 6px 8px;
+        }
+        .task-title { display: block; font-size: 0.78rem; font-weight: 600; }
+        .task-time  { display: block; font-size: 0.68rem; color: #6b7a8d; }
+ 
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+ 
+        /* MINI CALENDAR */
+        .mini-card, .reminders-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            /* margin-bottom: 10px; */
+        }
+        .mini-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .mini-nav a {
+            font-size: 1.3rem;
+            color: #6b7a8d;
+            text-decoration: none;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .mini-nav a:hover { background: #e0eaee; }
+        .mini-nav span { font-weight: 600; font-size: 0.9rem; }
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+        .mini-label { font-size: 0.72rem; color: #a0aab4; font-weight: 600; padding: 4px 0; }
+        .mini-day   { font-size: 0.78rem; padding: 5px 2px; border-radius: 50%; cursor: pointer; }
+        .mini-day:hover { background: #e0eaee; }
+        .mini-day.today { background: #2bbcb4; color: #fff; font-weight: 600; }
+ 
+        /* REMINDERS */
+        .rem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .rem-header span { font-weight: 600; }
+        .btn-clear {
+            background: #2bbcb4;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 14px;
+            font-size: 0.8rem;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+        .rem-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0eaee;
+            gap: 8px;
+        }
+        .rem-name { font-size: 0.88rem; font-weight: 600; display: block; }
+        .rem-note { font-size: 0.78rem; color: #6b7a8d; display: block; }
+        .rem-date { font-size: 0.75rem; color: #6b7a8d; white-space: nowrap; }
+ 
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            width: 100%;
+            max-width: 420px;
+        }
+        .modal-box h2 { margin-bottom: 18px; font-size: 1.1rem; }
+        .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+        .field label { font-size: 0.85rem; color: #6b7a8d; }
+        .field input {
+            border: 1px solid #e0eaee;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .field input:focus { border-color: #2bbcb4; }
+        .field-row { display: flex; gap: 12px; }
+        .field-row .field { flex: 1; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #e0eaee;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            color: #6b7a8d;
+        }
+ 
+        @media (max-width: 900px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .month-title { font-size: 1.4rem; }
+        }

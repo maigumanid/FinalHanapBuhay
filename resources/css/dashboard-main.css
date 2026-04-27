@@ -1,0 +1,142 @@
+
+
+.dashboard-main-container{
+    margin: 40px 40px;
+    background-color: #d8f0f0;
+    width: 1450px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    overflow-y: auto;
+}
+
+.dashboard-heading{
+    color:#393E46 ;
+    line-height: 0.5;
+    margin: 0 25px;
+}
+
+.dashboard-heading p{
+    font-size: 15px;
+    opacity: 0.5;
+}
+
+.custom-card{
+    background-color: #00ADB5;
+    width: 252.72px;
+    border-radius: 20px;
+    box-shadow: 1px 1px 5px 5px #00ADB5;
+    color:#FFFFFF;
+    padding: 10px 18px;
+}
+
+.card-container{
+    margin: 40px 20px;
+    display: flex;
+    gap: 80px;
+}
+
+.custom-number{
+    display: flex;
+    gap: 20px;
+    font-size: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 0;
+
+}
+
+.custom-arrow-img{
+    margin-right: 35px;
+    height: 20px;
+    width: 20px;
+}
+
+.custom-trend{
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.custom-trend p{
+    font-size: 0.9rem;
+}
+
+.custom-trend button{
+    border: 0;
+    background-color: #393E46;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    margin-left: 30px;
+    cursor: pointer;
+}
+
+.trend-img{
+    width: 20px;
+    height: 20px;
+}
+
+.custom-card2{
+    border: 2px solid #00ADB5;
+    border-radius: 20px ;
+    width: 252.72px;
+    padding: 10px 18px;
+}
+
+.chart-container{
+    margin: 20px 20px;
+    background-color: #F2F3F4;
+    width: 900px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    border: 2px solid #00ADB5;
+}
+
+.low-section{
+    display: flex;
+    
+}
+
+.booking-container{
+    background-color: #F2F3F4;
+    width: 400px;
+    height: 200px;
+     margin: 20px 20px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    border: 2px solid #00ADB5;
+    overflow-y: auto;
+}
+
+.booking-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.booking-head button{
+    border: 0;
+    padding: 8px 15px;
+    background-color:  #393E46;
+    border-radius: 10px;
+    color:white;
+}
+
+.mock-data{
+    display: flex;
+    justify-content: space-between;
+    font-weight: lighter;
+    font-size: 15px;
+}
+
+.recent-container{
+    background-color: #F2F3F4;
+    width: 400px;
+    height: 200px;
+     margin: 20px 20px;
+    border-radius: 10px;
+    padding: 5px 20px;
+    border: 2px solid #00ADB5;
+    overflow-y: auto;
+}
+
