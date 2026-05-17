@@ -1,34 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+@push('styles')
     @vite('resources/css/dashboard-head.css')
-</head>
-<body>
+@endpush
 
+@php
+    $user = auth()->user();
+    $statusColor = match($user->status) {
+        'active'    => 'dh-status--active',
+        'pending'   => 'dh-status--pending',
+        'suspended' => 'dh-status--suspended',
+        default     => 'dh-status--active',
+    };
+    $statusLabel = match($user->status) {
+        'active'    => 'Active',
+        'pending'   => 'Pending',
+        'suspended' => 'Suspended',
+        default     => ucfirst($user->status),
+    };
+@endphp
 
-    <div class="custom-head">
+<div class="dh-topbar">
 
-        <form action="/search" method="GET">
-            <input type="search" name="query" placeholder="Search..." class="custom-search" size="40"/>
-        </form>
-
-        <div class="head-profile">
-            <div class="custom-status">
-                <p>status: active</p>
-                <img src="{{ asset('images/bell.png') }}" alt="" class="notif-img">
-                <img src="{{ asset('images/profile.png') }}" alt="" class="custom-profile-img">
-            </div>
-            <div class="custom-name">
-                <p>Karl Jun Calizar</p>
-                <p class="custom-email">k.calizar@gmailcom</p>
-            </div>
-        </div>
-
-
+    {{-- Left: greeting --}}
+    <div class="dh-greeting">
+        <span class="dh-greeting-hi">Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 17 ? 'afternoon' : 'evening') }},</span>
+        <span class="dh-greeting-name">{{ $user->name }}</span>
     </div>
-    
-</body>
-</html>
+
+    {{-- Right: status + profile --}}
+    <div class="dh-topbar-right">
+        <span class="dh-status {{ $statusColor }}">
+            <span class="dh-status-dot"></span>
+            {{ $statusLabel }}
+        </span>
+
+        <a href="{{ route('worker.profile') }}" class="dh-profile-link" title="My Profile">
+            @if($user->profile_photo)
+                <img src="{{ asset('storage/' . $user->profile_photo) }}" alt="{{ $user->name }}" class="dh-profile-avatar">
+            @else
+                <div class="dh-profile-initial">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
+            @endif
+            <div class="dh-profile-text">
+                <span class="dh-profile-name">{{ $user->name }}</span>
+                <span class="dh-profile-email">{{ $user->email }}</span>
+            </div>
+        </a>
+    </div>
+
+</div>

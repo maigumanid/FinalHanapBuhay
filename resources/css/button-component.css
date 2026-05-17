@@ -1,0 +1,11 @@
+span .card-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 23px;
+    width: 165px;
+    height: 45px;
+    background-color: #2A9F47;
+    
+}

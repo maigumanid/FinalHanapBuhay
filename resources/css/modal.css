@@ -1,0 +1,351 @@
+/* ── Landing page modals (login / signup / forgot / roles) ────────────────── */
+/* NOTE: All selectors are scoped to modal containers — no global overrides.   */
+
+/* Shared modal-content layout: image left + form right */
+.modal-content {
+    display: flex;
+    flex-direction: row;
+    border-radius: 16px;
+    overflow: hidden;
+    max-height: 90vh;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.image-container {
+    width: 320px;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, #00ADB5 0%, #007c82 100%);
+    border-radius: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.image-container img {
+    height: 88%;
+    width: auto;
+    object-fit: contain;
+    margin-top: 20px;
+}
+
+.text-container {
+    padding: 48px 48px 48px 40px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex: 1;
+    background: #fff;
+}
+
+.text-container h1 {
+    font-weight: 700;
+    font-size: 28px;
+    color: #111827;
+    margin: 0 0 24px;
+    line-height: 1.2;
+}
+
+.text-container p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6B7280;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Link colour inside modals */
+.text-container a,
+.signin-email-container a,
+.roles-content a {
+    color: #00ADB5;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.text-container a:hover,
+.signin-email-container a:hover,
+.roles-content a:hover {
+    color: #009aa2;
+    text-decoration: underline;
+}
+
+/* Inputs */
+.inputs {
+    border: 1.5px solid #E5E7EB;
+    border-radius: 10px;
+    height: 48px;
+    width: 100%;
+    padding: 0 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    background: #FAFAFA;
+    color: #111827;
+}
+
+.inputs:focus {
+    border-color: #00ADB5;
+    box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.12);
+    background: #fff;
+}
+
+.inputs::placeholder { color: #9CA3AF; }
+
+/* Labels */
+.custom-password {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.custom-password label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: 0.2px;
+}
+
+/* Forgot link */
+.forgot a {
+    font-size: 13px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+    color: #6B7280;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.forgot a:hover { color: #00ADB5; }
+
+/* Submit button */
+.submit button {
+    border: none;
+    border-radius: 10px;
+    background: #00ADB5;
+    height: 48px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.2px;
+}
+
+.submit button:hover {
+    background: #009aa2;
+    box-shadow: 0 4px 14px rgba(0, 173, 181, 0.35);
+    transform: translateY(-1px);
+}
+.submit button:active { transform: translateY(0); }
+
+/* Footer text */
+.last-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.last-text p {
+    font-size: 13px;
+    margin: 5px 0;
+    color: #6B7280;
+}
+
+/* ── Forgot-password modal ──────────────────────────────────────────────────── */
+#custom-modal { max-width: 520px; }
+
+#custom-modal .modal-content {
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+}
+
+.signin-email-container { padding: 40px 48px 48px; }
+
+.back-container { margin-bottom: 24px; }
+
+.back-container a {
+    font-size: 14px;
+    text-decoration: none;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.back-container a:hover { color: #00ADB5; }
+
+.custom-h1 h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px;
+}
+
+.custom-description { margin: 8px 0 28px; }
+.custom-description p {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.6;
+}
+
+.custom-submit button {
+    border: none;
+    border-radius: 10px;
+    background: #00ADB5;
+    height: 48px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 24px;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.custom-submit button:hover {
+    background: #009aa2;
+    box-shadow: 0 4px 14px rgba(0, 173, 181, 0.35);
+    transform: translateY(-1px);
+}
+.custom-submit button:active { transform: translateY(0); }
+
+/* ── Role-selection modal ────────────────────────────────────────────────────── */
+#roles-modal { max-width: 760px; }
+
+#roles-modal .modal-content {
+    flex-direction: column;
+    height: auto;
+    min-height: 340px;
+    border-radius: 16px;
+    position: relative;
+}
+
+.roles-content {
+    padding: 56px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.roles-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 4px;
+}
+
+.roles-content p {
+    font-size: 15px;
+    color: #6B7280;
+}
+
+.buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.client-button { margin: 0; }
+
+.client {
+    border: 2px solid #00ADB5;
+    border-radius: 12px;
+    background-color: transparent;
+    height: 60px;
+    min-width: 220px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #00ADB5;
+    cursor: pointer;
+    padding: 0 36px;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    font-family: 'Poppins', sans-serif;
+}
+.client:hover {
+    background: #00ADB5;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 173, 181, 0.3);
+}
+
+.worker {
+    border: none;
+    border-radius: 12px;
+    background-color: #00ADB5;
+    height: 60px;
+    min-width: 220px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    padding: 0 36px;
+    box-shadow: 0 4px 14px rgba(0, 173, 181, 0.3);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    font-family: 'Poppins', sans-serif;
+}
+.worker:hover {
+    background: #009aa2;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 173, 181, 0.38);
+}
+.worker:active { transform: translateY(0); }
+
+/* ── Password toggle wrapper ─────────────────────────────────────────────────── */
+.lp-pw-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lp-pw-wrap .inputs {
+    padding-right: 46px;
+    width: 100%;
+}
+
+.lp-pw-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #9CA3AF;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+    flex-shrink: 0;
+}
+
+.lp-pw-toggle:hover { color: #374151; }
+
+/* ── Responsive tweaks ──────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .image-container { display: none; }
+    .text-container { padding: 36px 28px; }
+    .text-container h1 { font-size: 22px; }
+    .signin-email-container { padding: 28px 24px 32px; }
+    .roles-content { padding: 40px 24px; }
+    .roles-content h1 { font-size: 22px; }
+    .client, .worker { min-width: 180px; font-size: 15px; height: 52px; }
+}
+
+@media (max-width: 480px) {
+    .text-container { padding: 28px 20px; }
+    .buttons-container { flex-direction: column; align-items: center; }
+    .client, .worker { min-width: 220px; width: 100%; }
+}

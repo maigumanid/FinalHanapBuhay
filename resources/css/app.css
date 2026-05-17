@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './button-component.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,6 +7,57 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ── HanapBuhay Design Tokens ──────────────────────────────────────────────── */
+:root {
+    /* Brand colors */
+    --hb-primary:        #00ADB5;
+    --hb-primary-dark:   #009aa2;
+    --hb-primary-light:  rgba(0, 173, 181, 0.09);
+    --hb-primary-medium: rgba(0, 173, 181, 0.18);
+
+    /* Neutral scale */
+    --hb-dark:           #111827;
+    --hb-body:           #374151;
+    --hb-muted:          #6B7280;
+    --hb-subtle:         #9CA3AF;
+    --hb-border:         #E5E7EB;
+    --hb-bg-light:       #F9FAFB;
+    --hb-bg-page:        #F1F5F9;
+    --hb-white:          #ffffff;
+
+    /* Sidebar (dark) */
+    --hb-sidebar-bg:     #0F1924;
+    --hb-sidebar-hover:  rgba(255, 255, 255, 0.07);
+    --hb-sidebar-active: #00ADB5;
+    --hb-sidebar-text:   #94a3b8;
+
+    /* Elevation */
+    --hb-shadow-xs:  0 1px 2px rgba(0,0,0,0.05);
+    --hb-shadow-sm:  0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --hb-shadow-md:  0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+    --hb-shadow-lg:  0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -2px rgba(0,0,0,0.03);
+    --hb-shadow-xl:  0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.03);
+    --hb-shadow-primary: 0 4px 14px rgba(0, 173, 181, 0.28);
+
+    /* Shape */
+    --hb-radius-sm:  6px;
+    --hb-radius-md:  10px;
+    --hb-radius-lg:  14px;
+    --hb-radius-xl:  20px;
+
+    /* Motion */
+    --hb-ease:       0.18s ease;
+}
+
+/* ── Global base ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--hb-body);
+    -webkit-font-smoothing: antialiased;
 }

@@ -1,194 +1,212 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+@push('styles')
     @vite('resources/css/calendar-main.css')
+@endpush
 
-</head>
-<body>
+<div class="calendar-main-container">
 
-    <div class="calendar-main-container">
-
-        <div class="calendar-heading">
-            <h1>Schedule</h1>
-            <p>Stay Organize and On Track with your Personalized  Schedule</p>
-        </div>
-
-        <div>
-            @php
-    // ── Which month/year to show ──────────────────────
-    $month = request('month', date('n'));  // default: current month
-    $year  = request('year',  date('Y'));  // default: current year
- 
-    // Carbon makes date math easy
-    $date        = \Carbon\Carbon::createFromDate($year, $month, 1);
-    $daysInMonth = $date->daysInMonth;     // e.g. 31
-    $startDay    = $date->dayOfWeek;       // 0=Sun ... 6=Sat
- 
-    // Sample tasks – replace with your DB query later
-    $tasks = [
-        1  => [['title' => 'Wedding video', 'time' => '08:00 a.m – 03:00 p.m']],
-        4  => [['title' => 'Wedding video', 'time' => '08:00 a.m – 03:00 p.m']],
-        9  => [['title' => 'Wedding video', 'time' => '06:00 a.m – 03:00 p.m']],
-        15 => [['title' => 'Wedding video', 'time' => '08:00 a.m – 03:00 p.m']],
-        25 => [['title' => 'Wedding video', 'time' => '08:00 a.m – 03:00 p.m']],
-    ];
- 
-    // Sample reminders – replace with your DB query later
-    $reminders = [
-        ['name' => 'John Doe', 'note' => 'Completed Job client', 'date' => 'January 2, 2026'],
-    ];
- 
-    // Prev / Next month links
-    $prevMonth = $month - 1 < 1  ? 12 : $month - 1;
-    $prevYear  = $month - 1 < 1  ? $year - 1 : $year;
-    $nextMonth = $month + 1 > 12 ? 1  : $month + 1;
-    $nextYear  = $month + 1 > 12 ? $year + 1 : $year;
-@endphp
- 
-{{-- TOP BAR --}}
-<div class="top-bar">
-    <button class="btn">Month ▾</button>
-    <button class="btn" onclick="document.getElementById('modal').style.display='flex'">add task +</button>
-    <h1 class="month-title" style="color: #393E46; font-size: 33px; margin-right:50px; margin-bottom: 0; padding-bottom: 0;">{{ $date->format('F, Y') }}</h1>
-</div>
- 
-{{-- MAIN LAYOUT --}}
-<div class="layout">
- 
-    {{-- BIG CALENDAR --}}
-    <div class="calendar">
-        <div class="grid">
- 
-            {{-- Day headers --}}
-            @foreach(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] as $d)
-                <div class="day-header">{{ $d }}</div>
-            @endforeach
- 
-            {{-- Blank cells before day 1 --}}
-            @for($i = 0; $i < $startDay; $i++)
-                <div class="day-cell"></div>
-            @endfor
- 
-            {{-- Day cells --}}
-            @for($day = 1; $day <= $daysInMonth; $day++)
-                <div class="day-cell">
-                    <span class="day-num">{{ $day }}</span>
- 
-                    @if(isset($tasks[$day]))
-                        @foreach($tasks[$day] as $task)
-                            <div class="task">
-                                <span class="task-title">{{ $task['title'] }}</span>
-                                <span class="task-time">{{ $task['time'] }}</span>
-                            </div>
-                        @endforeach
-                    @endif
-                </div>
-            @endfor
- 
-        </div>
+    <div class="calendar-heading">
+        <h1>Schedule</h1>
+        <p>Your bookings and personal tasks — all in one place.</p>
     </div>
- 
-    {{-- SIDEBAR --}}
-    <div class="sidebar">
- 
-        {{-- MINI CALENDAR --}}
-        <div class="mini-card" style="margin-top: -20px;">
-            <div class="mini-nav">
-                <a href="?month={{ $prevMonth }}&year={{ $prevYear }}">‹</a>
-                <span>{{ $date->format('M Y') }}</span>
-                <a href="?month={{ $nextMonth }}&year={{ $nextYear }}">›</a>
+
+    <div>
+        @php
+            $month = request('month', date('n'));
+            $year  = request('year',  date('Y'));
+
+            $date        = \Carbon\Carbon::createFromDate($year, $month, 1);
+            $daysInMonth = $date->daysInMonth;
+            $startDay    = $date->dayOfWeek;
+
+            $tasks         = $tasks         ?? [];
+            $bookingsByDay = $bookingsByDay  ?? [];
+
+            $prevMonth = $month - 1 < 1  ? 12 : $month - 1;
+            $prevYear  = $month - 1 < 1  ? $year - 1 : $year;
+            $nextMonth = $month + 1 > 12 ? 1  : $month + 1;
+            $nextYear  = $month + 1 > 12 ? $year + 1 : $year;
+
+            $todayDay   = (int) date('j');
+            $todayMonth = (int) date('n');
+            $todayYear  = (int) date('Y');
+
+            $totalBookings = ($monthBookings ?? collect())->count();
+            $totalTasks    = array_sum(array_map('count', $tasks));
+        @endphp
+
+        {{-- Top bar --}}
+        <div class="top-bar">
+            <div class="cal-month-nav">
+                <a href="?month={{ $prevMonth }}&year={{ $prevYear }}" class="cal-nav-btn" title="Previous month">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </a>
+                <h2 class="month-title">{{ $date->format('F Y') }}</h2>
+                <a href="?month={{ $nextMonth }}&year={{ $nextYear }}" class="cal-nav-btn" title="Next month">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
             </div>
-            <div class="mini-grid">
-                @foreach(['Su','Mo','Tu','We','Th','Fr','Sa'] as $d)
-                    <div class="mini-label">{{ $d }}</div>
-                @endforeach
- 
-                @for($i = 0; $i < $startDay; $i++)
-                    <div></div>
-                @endfor
- 
-                @for($d = 1; $d <= $daysInMonth; $d++)
-                    @php $isToday = ($d == date('j') && $month == date('n') && $year == date('Y')); @endphp
-                    <div class="mini-day {{ $isToday ? 'today' : '' }}">{{ $d }}</div>
-                @endfor
+            <div class="cal-top-actions">
+                <a href="?month={{ date('n') }}&year={{ date('Y') }}" class="cal-today-btn">Today</a>
+                <button class="btn" onclick="document.getElementById('taskModal').style.display='flex'">
+                    <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14m7-7H5"/></svg>
+                    Add Task
+                </button>
             </div>
         </div>
- 
-        {{-- REMINDERS --}}
-        <div class="reminders-card">
-            <div class="rem-header">
-                <span>Reminders</span>
-                <button class="btn-clear">Clear</button>
+
+        {{-- Main layout --}}
+        <div class="layout">
+
+            {{-- Big calendar --}}
+            <div class="calendar">
+                <div class="grid">
+
+                    @foreach(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] as $d)
+                        <div class="day-header">{{ $d }}</div>
+                    @endforeach
+
+                    @for($i = 0; $i < $startDay; $i++)
+                        <div class="day-cell day-cell--empty"></div>
+                    @endfor
+
+                    @for($day = 1; $day <= $daysInMonth; $day++)
+                        @php
+                            $isToday = ($day === $todayDay && (int)$month === $todayMonth && (int)$year === $todayYear);
+                        @endphp
+                        <div class="day-cell {{ $isToday ? 'day-cell--today' : '' }}">
+                            <span class="day-num {{ $isToday ? 'day-num--today' : '' }}">{{ $day }}</span>
+
+                            {{-- Bookings --}}
+                            @if(isset($bookingsByDay[$day]))
+                                @foreach($bookingsByDay[$day] as $bk)
+                                    @php
+                                        $bkClass = match($bk['status']) {
+                                            'accepted'    => 'booking--accepted',
+                                            'in_progress' => 'booking--progress',
+                                            default       => 'booking--pending',
+                                        };
+                                    @endphp
+                                    <div class="booking {{ $bkClass }}" title="{{ $bk['client'] }} · {{ $bk['service'] }}">
+                                        <span class="booking-client">{{ $bk['client'] }}</span>
+                                        <span class="booking-time">{{ $bk['time'] }}</span>
+                                    </div>
+                                @endforeach
+                            @endif
+
+                            {{-- Tasks --}}
+                            @if(isset($tasks[$day]))
+                                @foreach($tasks[$day] as $task)
+                                    <div class="task">
+                                        <span class="task-title">{{ $task['title'] }}</span>
+                                        <span class="task-time">{{ $task['time'] }}</span>
+                                    </div>
+                                @endforeach
+                            @endif
+                        </div>
+                    @endfor
+
+                </div>
             </div>
-            @forelse($reminders as $r)
-                <div class="rem-item">
-                    <div>
-                        <span class="rem-name">{{ $r['name'] }}</span>
-                        <span class="rem-note">{{ $r['note'] }}</span>
+
+            {{-- Right sidebar --}}
+            <div class="cal-sidebar">
+
+                {{-- Month summary --}}
+                <div class="cal-summary-card">
+                    <div class="cal-summary-title">{{ $date->format('F') }} Overview</div>
+                    <div class="cal-summary-stats">
+                        <div class="cal-summary-stat">
+                            <span class="cal-summary-num cal-summary-num--teal">{{ $totalBookings }}</span>
+                            <span class="cal-summary-lbl">Bookings</span>
+                        </div>
+                        <div class="cal-summary-divider"></div>
+                        <div class="cal-summary-stat">
+                            <span class="cal-summary-num cal-summary-num--slate">{{ $totalTasks }}</span>
+                            <span class="cal-summary-lbl">Tasks</span>
+                        </div>
                     </div>
-                    <span class="rem-date">{{ $r['date'] }}</span>
+                    <div class="cal-legend">
+                        <span class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--booking"></span> Booking</span>
+                        <span class="cal-legend-item"><span class="cal-legend-dot cal-legend-dot--task"></span> Task</span>
+                    </div>
                 </div>
-            @empty
-                <p style="font-size:.85rem;color:#a0aab4;text-align:center;padding:12px 0">No reminders.</p>
-            @endforelse
-        </div>
- 
-    </div>
- 
-</div>
- 
-{{-- ADD TASK MODAL --}}
-<div class="modal-overlay" id="modal">
-    <div class="modal-box">
-        <h2>Add New Task</h2>
-        <div class="field">
-            <label>Task Title</label>
-            <input type="text" placeholder="e.g. Wedding video shoot">
-        </div>
-        <div class="field">
-            <label>Date</label>
-            <input type="date">
-        </div>
-        <div class="field-row">
-            <div class="field">
-                <label>Start Time</label>
-                <input type="time">
+
+                {{-- Upcoming bookings --}}
+                <div class="cal-upcoming-card">
+                    <div class="cal-upcoming-title">Upcoming Bookings</div>
+                    @forelse($upcomingBookings ?? [] as $ub)
+                        @php
+                            $ubStatusClass = match($ub->status) {
+                                'accepted'    => 'cal-ub-dot--accepted',
+                                'in_progress' => 'cal-ub-dot--progress',
+                                default       => 'cal-ub-dot--pending',
+                            };
+                            $ubStatusLabel = match($ub->status) {
+                                'accepted'    => 'Accepted',
+                                'in_progress' => 'In Progress',
+                                default       => 'Pending',
+                            };
+                        @endphp
+                        <div class="cal-ub-row">
+                            <div class="cal-ub-dot {{ $ubStatusClass }}"></div>
+                            <div class="cal-ub-info">
+                                <span class="cal-ub-service">{{ Str::limit($ub->service?->title ?? 'Booking', 28) }}</span>
+                                <span class="cal-ub-client">{{ $ub->client?->name ?? '—' }}</span>
+                                <span class="cal-ub-date">{{ $ub->scheduled_at?->format('M j · g:i a') }}</span>
+                            </div>
+                            <span class="cal-ub-status">{{ $ubStatusLabel }}</span>
+                        </div>
+                    @empty
+                        <p class="cal-upcoming-empty">No upcoming bookings.</p>
+                    @endforelse
+                </div>
+
             </div>
-            <div class="field">
-                <label>End Time</label>
-                <input type="time">
+
+        </div>
+
+        {{-- Add Task Modal --}}
+        <div class="modal-overlay" id="taskModal">
+            <div class="modal-box">
+                <div class="modal-box-header">
+                    <h2>Add Task</h2>
+                    <button type="button" class="modal-box-close" onclick="document.getElementById('taskModal').style.display='none'">
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                @if(session('success'))
+                    <div class="cal-toast-success">{{ session('success') }}</div>
+                @endif
+                <form method="POST" action="{{ route('worker.calendar.tasks.store') }}">
+                    @csrf
+                    <div class="field">
+                        <label>Task Title</label>
+                        <input type="text" name="title" placeholder="e.g. Prepare tools for job" required>
+                    </div>
+                    <div class="field">
+                        <label>Date &amp; Time</label>
+                        <input type="datetime-local" name="scheduled_at" required>
+                    </div>
+                    <div class="field">
+                        <label>Notes <span style="font-weight:400;color:#9CA3AF;">(optional)</span></label>
+                        <input type="text" name="description" placeholder="Any details...">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="document.getElementById('taskModal').style.display='none'">Cancel</button>
+                        <button type="submit" class="btn">Save Task</button>
+                    </div>
+                </form>
             </div>
         </div>
-        <div class="modal-actions">
-            <button class="btn-cancel" onclick="document.getElementById('modal').style.display='none'">Cancel</button>
-            <button class="btn">Save Task</button>
-        </div>
+
     </div>
+
 </div>
- 
-           
-        </div>
-    </div>
-    
- {{-- Close modal when clicking outside --}}
+
+@push('scripts')
 <script>
-    document.getElementById('modal').addEventListener('click', function(e) {
+    document.getElementById('taskModal').addEventListener('click', function (e) {
         if (e.target === this) this.style.display = 'none';
     });
 </script>
-    
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
+@endpush

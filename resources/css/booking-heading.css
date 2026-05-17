@@ -1,22 +1,26 @@
 .custom-head{
-
     display: flex;
     align-items: center;
-    background-color: #d8f0f0;
-    width: 1450px;
+    background-color: #00acb55b;
+    border:0.5px solid #AFAFAF;
+    box-shadow: 1px 1px 10px 0 #00000025;
     height: 50px;
-    margin: 30px 40px;
     border-radius: 10px;
-    padding: 5px 20px;
+    padding: 5px 5px;
+    margin: 20px 20px 20px 20px ;
     justify-content: space-between;
 }
 
+.custom-head a{
+    color: white;
+}
+
 .custom-search{
-    border: 0;
     outline: 0;
     height: 37px;
     padding: 0 15px;
     border-radius: 25px;
+    border:1px solid #AFAFAF;
 }
 
 /* .search-button{
@@ -49,26 +53,10 @@
 }
 
 .custom-name{
-    margin: 0;
     line-height: 0.5;
-    margin: 0 10px;
 }
 
 .custom-email{
     font-size: 12px;
     opacity: 0.5;
-}
-.logo img{
-    background-color: white;
-    border-radius: 7px;
-    padding: 2px;
-    margin-right: 10px;
-}
-.logo a{
-    font-size: 24px;
-    font-weight: 700;
-    color: #00adb5;
-    text-shadow: 2px 1px 2px rgb(0, 0, 0, 0.25);
-    text-decoration: none;
-    display: flex;
 }
